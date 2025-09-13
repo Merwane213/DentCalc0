@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de Moyenne - Dentisterie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset et Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7ec 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-right: 15px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        h1 span {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        /* Modules Container */
+        .modules-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Module Card */
+        .module-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .module-icon {
+            font-size: 1.5rem;
+            color: #3498db;
+            margin-right: 10px;
+        }
+
+        .module-header h3 {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-right: auto;
+        }
+
+        .coefficient {
+            background: #3498db;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .module-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .result-group {
+            grid-column: span 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-top: 1px solid #eee;
+            margin-top: 5px;
+        }
+
+        .result-group label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .result-group span {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        /* Total Container */
+        .total-container {
+            opacity: 0;
+        }
+
+        .total-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .total-card h2 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .total-result {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        #total-moyenne {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .total-coefficient {
+            font-size: 1rem;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        #calculate-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        #calculate-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        #calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .animate {
+            animation-fill-mode: both;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .modules-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .module-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-group {
+                grid-column: span 1;
+            }
+        }
+
+        /* Note de calcul */
+        .calculation-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <i class="fas fa-tooth logo-icon"></i>
+                <h1>Calculateur de Moyenne<br><span>Dentisterie</span></h1>
+            </div>
+            <p class="subtitle">Pour les étudiants en médecine dentaire</p>
+        </header>
+
+        <main>
+            <div class="modules-container">
+                <!-- Anatomie -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-bone module-icon"></i>
+                        <h3>Anatomie</h3>
+                        <span class="coefficient">Coefficient: 4</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="anatomie-emd">EMD:</label>
+                            <input type="number" id="anatomie-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="anatomie-tp">TP:</label>
+                            <input type="number" id="anatomie-tp" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="anatomie-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embryologie -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-dna module-icon"></i>
+                        <h3>Embryologie</h3>
+                        <span class="coefficient">Coefficient: 4</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="embryologie-emd">EMD:</label>
+                            <input type="number" id="embryologie-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="embryologie-td">TD:</label>
+                            <input type="number" id="embryologie-td" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="embryologie-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chimie -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-flask module-icon"></i>
+                        <h3>Chimie</h3>
+                        <span class="coefficient">Coefficient: 3</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="chimie-emd">EMD:</label>
+                            <input type="number" id="chimie-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="chimie-tp">TP:</label>
+                            <input type="number" id="chimie-tp" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="chimie-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biomath -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-square-root-alt module-icon"></i>
+                        <h3>Biomath</h3>
+                        <span class="coefficient">Coefficient: 3</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="biomath-emd">EMD:</label>
+                            <input type="number" id="biomath-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="biomath-td">TD:</label>
+                            <input type="number" id="biomath-td" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="biomath-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biochimie -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-atom module-icon"></i>
+                        <h3>Biochimie</h3>
+                        <span class="coefficient">Coefficient: 3</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="biochimie-emd">EMD:</label>
+                            <input type="number" id="biochimie-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="biochimie-td">TD:</label>
+                            <input type="number" id="biochimie-td" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="biochimie-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biophysique -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-wave-square module-icon"></i>
+                        <h3>Biophysique</h3>
+                        <span class="coefficient">Coefficient: 3</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="biophysique-emd">EMD:</label>
+                            <input type="number" id="biophysique-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="biophysique-tp">TP:</label>
+                            <input type="number" id="biophysique-tp" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="biophysique-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Physiologie -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-heartbeat module-icon"></i>
+                        <h3>Physiologie</h3>
+                        <span class="coefficient">Coefficient: 2</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="physiologie-emd">EMD:</label>
+                            <input type="number" id="physiologie-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="physiologie-td">TD:</label>
+                            <input type="number" id="physiologie-td" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="physiologie-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Physique -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-bolt module-icon"></i>
+                        <h3>Physique</h3>
+                        <span class="coefficient">Coefficient: 2</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="physique-emd">EMD:</label>
+                            <input type="number" id="physique-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="physique-td">TD:</label>
+                            <input type="number" id="physique-td" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="physique-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Génétique -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-dna module-icon"></i>
+                        <h3>Génétique</h3>
+                        <span class="coefficient">Coefficient: 2</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="genetique-emd">EMD:</label>
+                            <input type="number" id="genetique-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="genetique-td">TD:</label>
+                            <input type="number" id="genetique-td" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="genetique-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Français -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-language module-icon"></i>
+                        <h3>Français</h3>
+                        <span class="coefficient">Coefficient: 1</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="francais-emd">EMD:</label>
+                            <input type="number" id="francais-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="francais-td">TD:</label>
+                            <input type="number" id="francais-td" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="francais-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- English -->
+                <div class="module-card animate" data-animation="fadeIn">
+                    <div class="module-header">
+                        <i class="fas fa-globe module-icon"></i>
+                        <h3>English</h3>
+                        <span class="coefficient">Coefficient: 1</span>
+                    </div>
+                    <div class="module-inputs">
+                        <div class="input-group">
+                            <label for="english-emd">EMD:</label>
+                            <input type="number" id="english-emd" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="english-td">TD:</label>
+                            <input type="number" id="english-td" step="0.01" min="0" max="20">
+                        </div>
+                        <div class="result-group">
+                            <label>Moyenne:</label>
+                            <span id="english-moyenne">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calculation-note">
+                <p><strong>Note:</strong> Pour les modules de Français et d'Anglais, la moyenne est calculée avec la formule: EMD 60% TD 40%</p>
+            </div>
+
+            <div class="total-container animate" data-animation="slideInUp">
+                <div class="total-card">
+                    <h2>Moyenne Générale</h2>
+                    <div class="total-result">
+                        <span id="total-moyenne">--</span>
+                        <span class="total-coefficient">Coefficient Total: 28</span>
+                    </div>
+                    <button id="calculate-btn">Calculer la Moyenne</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate elements on scroll
+            const animateElements = document.querySelectorAll('.animate');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const animation = entry.target.getAttribute('data-animation');
+                        entry.target.style.animation = `${animation} 0.8s forwards`;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animateElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Calculate button event
+            document.getElementById('calculate-btn').addEventListener('click', calculateAllAverages);
+            
+            // Add input events for automatic calculation when all fields are filled
+            const allInputs = document.querySelectorAll('input[type="number"]');
+            allInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    // Check if all required fields are filled
+                    const allFilled = Array.from(allInputs).every(input => {
+                        return input.value !== '' || !input.required;
+                    });
+                    
+                    if (allFilled) {
+                        calculateAllAverages();
+                    } else {
+                        // Calculate module average if its inputs are filled
+                        const moduleId = this.id.split('-')[0];
+                        calculateModuleAverage(moduleId);
+                    }
+                });
+            });
+            
+            // Function to calculate a single module average
+            function calculateModuleAverage(moduleName) {
+                let emdInput = document.getElementById(`${moduleName}-emd`);
+                let secondInput, moyenne;
+                
+                // Determine the calculation method based on the module
+                if (moduleName === 'anatomie' || moduleName === 'chimie' || moduleName === 'biophysique') {
+                    secondInput = document.getElementById(`${moduleName}-tp`);
+                    if (emdInput.value && secondInput.value) {
+                        moyenne = (parseFloat(emdInput.value) * 2 + parseFloat(secondInput.value)) / 3;
+                    }
+                } else if (moduleName === 'francais' || moduleName === 'english') {
+                    // Correction pour Français et English: (EMD×2 + TD)/3
+                    secondInput = document.getElementById(`${moduleName}-td`);
+                    if (emdInput.value && secondInput.value) {
+                        moyenne = (parseFloat(emdInput.value) * 2 + parseFloat(secondInput.value)) / 3;
+                    }
+                } else {
+                    secondInput = document.getElementById(`${moduleName}-td`);
+                    if (emdInput.value && secondInput.value) {
+                        moyenne = (parseFloat(emdInput.value) + parseFloat(secondInput.value)) / 2;
+                    }
+                }
+                
+                if (moyenne !== undefined) {
+                    document.getElementById(`${moduleName}-moyenne`).textContent = moyenne.toFixed(2);
+                    return moyenne;
+                }
+                return null;
+            }
+            
+            // Function to calculate all averages and the total average
+            function calculateAllAverages() {
+                const modules = [
+                    { name: 'anatomie', coeff: 4 },
+                    { name: 'embryologie', coeff: 4 },
+                    { name: 'chimie', coeff: 3 },
+                    { name: 'biomath', coeff: 3 },
+                    { name: 'biochimie', coeff: 3 },
+                    { name: 'biophysique', coeff: 3 },
+                    { name: 'physiologie', coeff: 2 },
+                    { name: 'physique', coeff: 2 },
+                    { name: 'genetique', coeff: 2 },
+                    { name: 'francais', coeff: 1 },
+                    { name: 'english', coeff: 1 }
+                ];
+                
+                let totalPoints = 0;
+                let totalCoeff = 0;
+                let allCalculated = true;
+                
+                modules.forEach(module => {
+                    const moyenne = calculateModuleAverage(module.name);
+                    if (moyenne !== null) {
+                        totalPoints += moyenne * module.coeff;
+                        totalCoeff += module.coeff;
+                    } else {
+                        allCalculated = false;
+                    }
+                });
+                
+                if (allCalculated && totalCoeff > 0) {
+                    const totalMoyenne = totalPoints / totalCoeff;
+                    document.getElementById('total-moyenne').textContent = totalMoyenne.toFixed(2);
+                    
+                    // Add animation to the total result
+                    const totalElement = document.getElementById('total-moyenne');
+                    totalElement.style.animation = 'none';
+                    setTimeout(() => {
+                        totalElement.style.animation = 'pulse 0.5s';
+                    }, 10);
+                } else {
+                    document.getElementById('total-moyenne').textContent = '--';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
